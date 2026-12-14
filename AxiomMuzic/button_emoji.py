@@ -21,10 +21,10 @@ SMALL_CAPS = str.maketrans(
 # Player controls ke premium emoji IDs. /emojiid se ID nikal kar yahan paste karo.
 # Khaali chhoda to normal emoji dikhega.
 PLAYER_ICONS = {
-    "▶️": "",
-    "⏸️": "",
-    "⏭️": "",
-    "⏹️": "",  # khaali ho to premium_emoji.json wala ⏹ lagega
+    "▶️": "5807414083388971488",
+    "⏸️": "5807945302124012062",
+    "⏭️": "5248995135781363257",
+    "⏹️": "5807842691060341877",  # khaali ho to premium_emoji.json wala ⏹ lagega
 }
 
 
