@@ -1,0 +1,65 @@
+# ---- Telegram (install ONLY ONE pyrogram fork; PyroTGFork provides ButtonStyle used by this code) ----
+pyrotgfork
+tgcrypto
+py-tgcalls
+ntgcalls
+pykeyboard-kurigram
+
+# ---- Database ----
+motor
+dnspython
+
+# ---- Web / HTTP ----
+aiofiles
+aiohttp
+httpx<0.28          # youtube-search-python breaks with httpx>=0.28 ("unexpected keyword 'proxies'")
+requests
+flask
+
+# ---- Media ----
+Pillow
+numpy
+opencv-python
+ffmpeg-python
+hachoir
+pydub
+gTTS
+pyttsx3
+SpeechRecognition
+qrcode
+pyfiglet
+
+# ---- YouTube / music ----
+yt-dlp
+youtube-search
+youtube-search-python
+py-yt-search
+spotipy
+
+# ---- Utils ----
+apscheduler
+beautifulsoup4
+emojis
+gitpython
+gpytranslate
+heroku3
+humanize
+instaloader
+lexica-api
+openai
+pickledb
+prettytable
+psutil
+pycountry
+pycryptodome
+pyshorteners
+python-dotenv
+python-whois
+pytz
+pyyaml
+SafoneAPI
+search_engine_parser
+speedtest-cli
+telegraph
+unidecode
+wget
