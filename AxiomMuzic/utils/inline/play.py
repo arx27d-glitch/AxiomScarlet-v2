@@ -15,6 +15,7 @@ import random
 import asyncio
 import math
 import config
+from AxiomMuzic.button_emoji import control_button
 from AxiomMuzic.utils.database import autoplay
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from AxiomMuzic.utils.formatters import time_to_seconds
@@ -144,10 +145,10 @@ def stream_markup_timer(_, chat_id, played, dur):
             )
         ],
         [
-            InlineKeyboardButton(text="▷", callback_data=f"ADMIN Resume|{chat_id}", style=random_style()),
-            InlineKeyboardButton(text="II", callback_data=f"ADMIN Pause|{chat_id}", style=random_style()),
-            InlineKeyboardButton(text="‣‣I", callback_data=f"ADMIN Skip|{chat_id}", style=random_style()),
-            InlineKeyboardButton(text="▢", callback_data=f"ADMIN Stop|{chat_id}", style=random_style()),
+            control_button("▶️", callback_data=f"ADMIN Resume|{chat_id}", style=random_style()),
+            control_button("⏸️", callback_data=f"ADMIN Pause|{chat_id}", style=random_style()),
+            control_button("⏭️", callback_data=f"ADMIN Skip|{chat_id}", style=random_style()),
+            control_button("⏹️", callback_data=f"ADMIN Stop|{chat_id}", style=random_style()),
         ],
         [autoplay_button(chat_id)],
         [
@@ -161,10 +162,10 @@ def stream_markup_timer(_, chat_id, played, dur):
 def stream_markup(_, chat_id):
     buttons = [
         [
-            InlineKeyboardButton(text="▷", callback_data=f"ADMIN Resume|{chat_id}"),
-            InlineKeyboardButton(text="II", callback_data=f"ADMIN Pause|{chat_id}"),
-            InlineKeyboardButton(text="‣‣I", callback_data=f"ADMIN Skip|{chat_id}"),
-            InlineKeyboardButton(text="▢", callback_data=f"ADMIN Stop|{chat_id}"),
+            control_button("▶️", callback_data=f"ADMIN Resume|{chat_id}"),
+            control_button("⏸️", callback_data=f"ADMIN Pause|{chat_id}"),
+            control_button("⏭️", callback_data=f"ADMIN Skip|{chat_id}"),
+            control_button("⏹️", callback_data=f"ADMIN Stop|{chat_id}"),
         ],
 
         [autoplay_button(chat_id)],

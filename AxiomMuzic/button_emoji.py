@@ -3,14 +3,41 @@
 Emoji badalna ho to RULES me badlo. Upar wali line pehle match hoti hai.
 Premium version assets/premium_emoji.json se apne aap lagta hai.
 """
+import json
+import os
 import re
 import unicodedata
 
 from pyrogram.types import InlineKeyboardButton
 
+import config
+
+PACK = os.path.join(os.path.dirname(__file__), "assets", "premium_emoji.json")
+
 SMALL_CAPS = str.maketrans(
     "ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡʏᴢꜱꜰ", "abcdefghijklmnopqrstuvwyzsf"
 )
+
+# Player controls ke premium emoji IDs. /emojiid se ID nikal kar yahan paste karo.
+# Khaali chhoda to normal emoji dikhega.
+PLAYER_ICONS = {
+    "▶️": "",
+    "⏸️": "",
+    "⏭️": "",
+    "⏹️": "",  # khaali ho to premium_emoji.json wala ⏹ lagega
+}
+
+
+def control_button(emoji, **kwargs):
+    icon = PLAYER_ICONS.get(emoji)
+    if not icon and emoji == "⏹️":
+        with open(PACK, encoding="utf-8") as f:
+            icon = (json.load(f).get("⏹") or [""])[0]
+    if icon and config.PREMIUM_EMOJI:
+        # "ㅤ" = invisible label, taaki button par sirf icon dikhe
+        return InlineKeyboardButton("ㅤ", icon_custom_emoji_id=str(icon), **kwargs)
+    return InlineKeyboardButton(emoji, **kwargs)
+
 
 # Sirf symbol wale buttons
 SYMBOLS = {
@@ -87,7 +114,9 @@ def install():
 
     def __init__(self, text, *args, **kwargs):
         data = kwargs.get("callback_data") or (args[0] if args else "") or kwargs.get("url") or ""
-        original(self, add_emoji(text, data), *args, **kwargs)
+        if not kwargs.get("icon_custom_emoji_id"):
+            text = add_emoji(text, data)
+        original(self, text, *args, **kwargs)
 
     __init__.__signature__ = __import__("inspect").signature(original)
     InlineKeyboardButton.__init__ = __init__
