@@ -15,6 +15,7 @@ import random
 import asyncio
 import math
 import config
+from AxiomMuzic.utils.database import autoplay
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from AxiomMuzic.utils.formatters import time_to_seconds
 from AxiomMuzic import app
@@ -41,6 +42,16 @@ async def auto_button_animation(message, chat_id, get_keyboard_func):
 
         except Exception:
             break
+
+
+def autoplay_button(chat_id):
+    # database.py ka in-memory cache
+    on = bool(autoplay.get(chat_id, False))
+    return InlineKeyboardButton(
+        text="✅ Autoplay : On" if on else "❌ Autoplay : Off",
+        callback_data=f"PLAYER_AUTOPLAY|{chat_id}",
+        style=ButtonStyle.SUCCESS if on else ButtonStyle.DANGER,
+    )
 
 
 def track_markup(_, videoid, user_id, channel, fplay):
@@ -138,6 +149,7 @@ def stream_markup_timer(_, chat_id, played, dur):
             InlineKeyboardButton(text="‣‣I", callback_data=f"ADMIN Skip|{chat_id}", style=random_style()),
             InlineKeyboardButton(text="▢", callback_data=f"ADMIN Stop|{chat_id}", style=random_style()),
         ],
+        [autoplay_button(chat_id)],
         [
             InlineKeyboardButton(text=thumb_text, callback_data=f"THUMBTOGGLE|{chat_id}", style=thumb_style,),
             InlineKeyboardButton(text=_["CLOSE_BUTTON"], callback_data="close",  style=random_style()),
@@ -155,6 +167,7 @@ def stream_markup(_, chat_id):
             InlineKeyboardButton(text="▢", callback_data=f"ADMIN Stop|{chat_id}"),
         ],
 
+        [autoplay_button(chat_id)],
         [InlineKeyboardButton(text=_["CLOSE_BUTTON"], callback_data="close")],
     ]
     return buttons

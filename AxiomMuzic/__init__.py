@@ -22,6 +22,8 @@ from .logging import LOGGER
 from AxiomMuzic.utils_premium import install as install_premium_emoji
 
 install_premium_emoji()
+from AxiomMuzic.button_emoji import install as install_button_emoji
+install_button_emoji()
 dirr()
 # git()  # DISABLED: it fetches UPSTREAM_REPO and runs "git reset --hard", overwriting your own code
 dbb()

@@ -261,9 +261,39 @@ async def back_to_player(_, callback_query: CallbackQuery, __):
     try:
         await callback_query.edit_message_text(
             text="🎵 **ʟᴀᴇʀ ᴏɴᴛʀᴏʟs**",
-            reply_markup=InlineKeyboardMarkup(stream_markup(_, chat_id)),
+            reply_markup=InlineKeyboardMarkup(stream_markup(__, chat_id)),
             disable_web_page_preview=True,
         )
     except:
         await callback_query.answer("Back to player", show_alert=False)
     
+
+
+@app.on_callback_query(filters.regex(r"^PLAYER_AUTOPLAY\|(-?\d+)$") & ~BANNED_USERS)
+@ActualAdminCB
+async def player_autoplay_toggle(_, callback_query: CallbackQuery, __):
+    from AxiomMuzic.utils.inline.play import autoplay_button
+
+    chat_id = int(callback_query.data.split("|", 1)[1])
+    status = not await is_autoplay(chat_id)
+    if status:
+        await autoplay_on(chat_id)
+    else:
+        await autoplay_off(chat_id)
+    await callback_query.answer("✅ Autoplay On" if status else "❌ Autoplay Off")
+
+    # sirf autoplay button badlo, baaki keyboard waisa hi rahe
+    rows = callback_query.message.reply_markup.inline_keyboard
+    rows = [
+        [autoplay_button(chat_id)]
+        if str(row[0].callback_data).startswith("PLAYER_AUTOPLAY|") else row
+        for row in rows
+    ]
+    try:
+        await callback_query.message.edit_reply_markup(InlineKeyboardMarkup(rows))
+    except Exception:
+        pass
+
+    current = db.get(chat_id)
+    if status and current:
+        await queue_autoplay_tracks(chat_id, current[0])

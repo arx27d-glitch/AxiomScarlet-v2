@@ -2,6 +2,8 @@ from pyrogram import filters
 from pyrogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup
 
 from AxiomMuzic import app
+from AxiomMuzic.utils.database import get_lang
+from strings import get_string
 from AxiomMuzic.utils.stream.thumbnail import (
     toggle_thumbnail_status,
     get_thumbnail_status,
@@ -32,8 +34,7 @@ async def thumbnail_toggle_callback(_, query: CallbackQuery):
 
         markup = InlineKeyboardMarkup(
             stream_markup(
-                query._,
-                "none",
+                get_string(await get_lang(query.message.chat.id)),
                 chat_id,
             )
         )
